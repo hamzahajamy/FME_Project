@@ -1,0 +1,26 @@
+{
+  "source_records": {
+    "stores_de.geojson": 101,
+    "stores_ro.csv": 60,
+    "store_attributes.csv": 161
+  },
+  "logical_records": 164,
+  "valid": 144,
+  "rejected": 20,
+  "valid_share_percent": 87.8,
+  "valid_by_country": {
+    "DE": 89,
+    "RO": 55
+  },
+  "rejected_by_rule": {
+    "R1": 2,
+    "R2": 3,
+    "R3": 2,
+    "R4": 1,
+    "R5": 4,
+    "R6": 3,
+    "R7": 5
+  },
+  "target_crs": "EPSG:4326",
+  "data_is_synthetic": true
+}
