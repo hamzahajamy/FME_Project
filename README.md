@@ -1,12 +1,20 @@
-# Store Master Data ETL | Germany & Romania
+# Store Master Data Geo-ETL | FME Form & Python
 
-A complete, reproducible geospatial data-quality pipeline for a fictional retail expansion team. It harmonises German and Romanian store locations, joins their business attributes, validates records against seven business rules, and exports GIS-ready data plus traceable rejects.
+An independent project for a fictional retail expansion team. I started it in an FME Form academy lab and completed a reproducible Python/GeoPandas implementation after losing access to FME. Both implementations use the same synthetic German and Romanian store data and seven ordered business rules.
 
 **Verified Python/GeoPandas implementation:** 164 logical records → 144 valid + 20 rejected (87.8% valid). Every seeded rejection matches the independent reference, including both copies of a duplicate ID.
 
-> All source data is synthetic: company, store identities, postcodes and coordinates are fictional. The project began as an FME Form learning exercise. The original, unfinished `.fmw` workspace is retained; the completed pipeline and results below are Python, not a verified FME execution.
+> All source data is synthetic. The FME Form workspace is retained as a lab prototype; the verified end-to-end execution and deliverables are from Python. No live company data, FME Flow deployment or completed FME execution is claimed.
 
 ![Data quality report: 164 logical records, 144 valid, 20 rejected, with rejects per rule and point distributions](output_demo/quality_report.png)
+
+## FME Form workspace
+
+![FME Form workspace showing readers, reprojection, schema harmonisation and join](fme_workspace.png)
+
+*Original FME lab workspace: three input readers, Romanian Stereo 70 to WGS84 transformation, schema and attribute cleaning, followed by the FeatureJoiner. The full intended validation and export workflow is documented in the [FME build guide](docs/FME_BUILD_GUIDE.md).*
+
+The committed workspace [`store_master_data_etl.fmw`](store_master_data_etl.fmw) was built using FME 2026.2.0.0 (build 26333). The archived log records a successful translation with **0 features read and 0 written**, so it does not demonstrate a completed data run. The workspace still needs its remaining validation/writer stages completed and verified in FME. A separate [result overview](fme_quality_result.png) illustrates the expected record distribution; it is not an FME execution log. The Python run below independently reproduces those totals and all expected rejection reasons.
 
 ## Business scenario
 
@@ -93,6 +101,8 @@ Each rejected record is assigned its **first** failing rule, with a specific Ger
 | Rejects | **20** |
 | Valid share | **87.8%** |
 
+Local verification on the current synthetic data: **25 automated tests passed**; the CLI reproduced the exact reject multiset. The committed summary, CSVs and GeoPackage data were also compared to a fresh run and agree.
+
 The known-answer file is [`docs/known_errors.md`](docs/known_errors.md). Verification compares the **entire multiset** of `store_id`, `rule` and `reject_reason` against the pre-existing [`output_reference/stores_rejected.csv`](output_reference/stores_rejected.csv), not only the total. The checks exercise CRS, leading zeros, status normalisation, duplicate provenance, first-failure precedence, strict calendar dates, numerical validity, schema errors, empty input, exported GeoPackage round-tripping and repeat runs.
 
 ## Outputs
@@ -129,10 +139,12 @@ output_demo/           Verified Python example run
 output_reference/      Original independent reference results (unchanged)
 tools/                 Original generator and reference script (unchanged)
 docs/                  Original FME build guide and known errors
-store_master_data_etl.fmw  Original FME prototype (incomplete, preserved)
+store_master_data_etl.fmw  FME Form lab prototype (preserved)
+fme_workspace.png      Original FME workspace screenshot
+fme_quality_result.png  Original results illustration
 pyproject.toml         Installation and test configuration
 ```
 
 ### FME prototype status
 
-The FME workspace covers data loading, CRS conversion, schema standardisation and joining, but the committed original does not implement all validation/writer stages. Its original `.fmw`, build guide and reference outputs are preserved for use if an FME license becomes available. The tested implementation in this repository is the open-source Python pipeline. No FME execution or certification is claimed.
+The FME prototype is retained for future completion when FME access is available. To finish it, configure the input/output paths, implement and connect the remaining rule checks (R1–R7) and writers, then compare the FME outputs with the Python output and independent reference. Future extensions include polygon-based country validation, PostGIS delivery, published workspace parameters and optional FME Flow scheduling. These are not implemented in the lab workspace.
