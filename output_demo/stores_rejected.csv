@@ -1,0 +1,21 @@
+record_id,store_id,rule,reject_reason,country,location_source,location_record,business_record,store_name,postcode,status_raw,opening_date,sales_area_m2,lon,lat
+DE:0097,DE-0097,R1,Standort ohne Geschäftsdaten (keine Zeile in store_attributes.csv),DE,stores_de.geojson,97,,Filiale Stuttgart Altstadt,70837,,,,9.196104,48.750937
+RO:0058,RO-0058,R1,Standort ohne Geschäftsdaten (keine Zeile in store_attributes.csv),RO,stores_ro.csv,59,,Magazin București Sud,093183,,,,26.087113950520184,44.44400799750987
+ATTR:0149,DE-0101,R2,Geschäftsdaten ohne Standort (keine Geometrie in den Standortdateien),DE,,,150,,,open,2008-09-27,2360,,
+ATTR:0071,DE-0102,R2,Geschäftsdaten ohne Standort (keine Geometrie in den Standortdateien),DE,,,72,,,open,2005-12-13,1500,,
+ATTR:0139,RO-0061,R2,Geschäftsdaten ohne Standort (keine Geometrie in den Standortdateien),RO,,,140,,,closed,2011-02-28,2230,,
+DE:0042,DE-0042,R3,Doppelte Filial-ID – Datensatz nicht eindeutig,DE,stores_de.geojson,42,62,Filiale Köln Zentrum,50107,open,2006-02-12,2320,6.9483,50.947801
+DE:0101,DE-0042,R3,Doppelte Filial-ID – Datensatz nicht eindeutig,DE,stores_de.geojson,101,62,Filiale Hannover Messe,50107,open,2006-02-12,2320,9.8102,52.3218
+DE:0013,DE-0013,R4,Geometrie fehlt,DE,stores_de.geojson,13,13,Filiale Stuttgart Altstadt,70242,open,2020-12-21,1430,,
+DE:0021,DE-0021,R5,"Koordinaten außerhalb des Landes (vertauscht, 0/0 oder falsches Koordinatensystem)",DE,stores_de.geojson,21,94,Filiale Rostock Nord,18957,closed,2020-05-28,1810,0.0,0.0
+DE:0034,DE-0034,R5,"Koordinaten außerhalb des Landes (vertauscht, 0/0 oder falsches Koordinatensystem)",DE,stores_de.geojson,34,123,Filiale München Nord,80132,open,2011-02-17,2390,48.108135,11.611957
+DE:0055,DE-0055,R5,"Koordinaten außerhalb des Landes (vertauscht, 0/0 oder falsches Koordinatensystem)",DE,stores_de.geojson,55,37,Filiale München Altstadt,80337,open,2025-08-30,790,48.128053,11.554323
+RO:0017,RO-0017,R5,"Koordinaten außerhalb des Landes (vertauscht, 0/0 oder falsches Koordinatensystem)",RO,stores_ro.csv,18,144,Magazin București Est,090278,planned,2027-02-14,1710,19.031363908829814,41.33913458005287
+DE:0008,DE-0008,R6,"Pflichtfeld fehlt (Name, PLZ, Status, Eröffnungsdatum oder Verkaufsfläche)",DE,stores_de.geojson,8,157,,22316,open,2019-06-07,670,10.010084,53.560776
+DE:0066,DE-0066,R6,"Pflichtfeld fehlt (Name, PLZ, Status, Eröffnungsdatum oder Verkaufsfläche)",DE,stores_de.geojson,66,87,Filiale Stuttgart Ost,,open,2008-04-14,1250,9.200524,48.77647
+RO:0025,RO-0025,R6,"Pflichtfeld fehlt (Name, PLZ, Status, Eröffnungsdatum oder Verkaufsfläche)",RO,stores_ro.csv,26,33,Magazin Cluj-Napoca Sud,407484,,2005-02-13,800,23.600648014868163,46.768887045129816
+DE:0071,DE-0071,R7,"Status nicht im Wertebereich (open, closed, planned)",DE,stores_de.geojson,71,98,Filiale Freiburg im Breisgau Süd,79727,unknown,2019-01-04,1420,7.845544,47.996873
+DE:0080,DE-0080,R7,Verkaufsfläche muss größer als 0 sein,DE,stores_de.geojson,80,43,Filiale Heilbronn Bahnhof,74272,open,2015-09-02,0,9.204231,49.141839
+DE:0090,DE-0090,R7,"PLZ-Format falsch (DE: 5 Ziffern, RO: 6 Ziffern)",DE,stores_de.geojson,90,91,Filiale Erfurt Bahnhof,9951,planned,2027-05-20,800,11.020732,51.001758
+RO:0033,RO-0033,R7,Eröffnungsdatum ungültig,RO,stores_ro.csv,34,159,Magazin București Gară,021745,open,2021-02-30,1690,26.097099024454728,44.44014704121224
+RO:0040,RO-0040,R7,"PLZ-Format falsch (DE: 5 Ziffern, RO: 6 Ziffern)",RO,stores_ro.csv,41,42,Magazin Sibiu Vest,55482,open,2022-09-08,770,24.096163986871847,45.783619987111976

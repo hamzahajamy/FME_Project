@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "store-master-etl"
+version = "1.0.0"
+description = "Auditable two-country geospatial master-data ETL"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "geopandas>=1.0,<2",
+  "pandas>=2.2,<3",
+  "pyproj>=3.6,<4",
+  "shapely>=2.0,<3",
+  "pyogrio>=0.10,<1",
+  "matplotlib>=3.8,<4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+store-etl = "store_etl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

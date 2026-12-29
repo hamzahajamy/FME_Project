@@ -1,0 +1,12 @@
+rule,reject_reason,count,share_percent
+OK,gültig,144,87.8
+R1,Standort ohne Geschäftsdaten (keine Zeile in store_attributes.csv),2,1.22
+R2,Geschäftsdaten ohne Standort (keine Geometrie in den Standortdateien),3,1.83
+R3,Doppelte Filial-ID – Datensatz nicht eindeutig,2,1.22
+R4,Geometrie fehlt,1,0.61
+R5,"Koordinaten außerhalb des Landes (vertauscht, 0/0 oder falsches Koordinatensystem)",4,2.44
+R6,"Pflichtfeld fehlt (Name, PLZ, Status, Eröffnungsdatum oder Verkaufsfläche)",3,1.83
+R7,Eröffnungsdatum ungültig,1,0.61
+R7,"PLZ-Format falsch (DE: 5 Ziffern, RO: 6 Ziffern)",2,1.22
+R7,"Status nicht im Wertebereich (open, closed, planned)",1,0.61
+R7,Verkaufsfläche muss größer als 0 sein,1,0.61
